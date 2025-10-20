@@ -1,0 +1,14 @@
+FROM maven:3.9.9-eclipse-temurin-21
+WORKDIR /app
+
+# Copie du wrapper et pom.xml pour build initial
+COPY pom.xml .
+COPY .mvn ./.mvn
+COPY mvnw .
+
+# Téléchargement des dépendances
+RUN ./mvnw dependency:go-offline
+
+# Le code source sera monté en volume pour hot reload
+EXPOSE 8080
+CMD ["./mvnw", "spring-boot:run"]
